@@ -5,8 +5,13 @@
 
 ## Орчин
 
+Командын гаралт:
+
 ```text
+python --version
 Python 3.13.2
+
+pip freeze | Select-String "pynguin|hypothesis|pytest|mutmut"
 hypothesis==6.170.36
 mutmut==3.10.0
 pynguin==0.48.0
@@ -22,11 +27,15 @@ Pynguin хайлтын generator 25 test экспортолсон. Бүгд ам
 - Branch: 96.7%
 - Нуугдсан алдааг олсон уу: Үгүй. Pynguin-ийн assertion-ууд нь regression маягийн автомат тооцоолол бөгөөд тухайн төгсгөлийн зан төлөвийг тайлбарлашгүй.
 - Үүссэн test-үүд өгсөн утгын дагуу hard-coded/asserted хандлага хадгалдаг тул manual test-ээс ялгарах дүрэмгүй oracle биш.
+- `test_5` нь `letter_grade(-1636)`-д `ValueError` шаардаж, ясны мужаас гадуурх error contract-ийг шалгаж байна.
+- `test_23` нь бүх утгыг 0 ашиглан `total_score=0`, scholarship=100 зэрэг одоогийн зан төлөвийг regression маягаар хадгалж байна.
+- `test_9` нь төрлийн хувиргалтын, хэт өндөр/сөрөг утгатай аргументуудаас `ValueError` үүсэх замыг дагалдаж байна.
 - Pynguin зарим test-д TypeError эсвэл буруу төрлийн аргументтой тестийг хүлээлэгүй exception байдлаар xfail тавьсан; энэ нь алдаа олсон болохыг батлахгүй.
 
 ## Хэсэг B: Hypothesis
 
 6 property test-ийг таван field бүхий `total_score` property's domain-аас гадна өргөн оролт тавьсан.
+Ашигласан төрлүүд: муж/инвариант, гаралтын олонлог, алдааны гэрээ, violation бүрэлдэхүүн, GPA average bounded property.
 Хамгийн жижиг сөрөг жишээ: `att=10, lab=41, quiz1=10, quiz2=10, exam=30`.
 Уг оролтод кодигоос ValueError өгөх ёстой боловч код 101-г буцааж, спецификацид харшил дэвшүүлсэн.
 - Line: 66.7%
@@ -61,4 +70,4 @@ AI 2 initial suite 12 pass/1 xfail, add letter/gpa/scholarship tests => 29 pass/
 
 ## Дүгнэлт
 
-Pynguin орчин үеийн зан төлөвийг автомат тайлж, дээрээ дамжуулсан ноолуудаар өндөр line, branch хамралал өгсөн. Гэхдээ өндөр хамралал өөрөө алдаа олдог гэсэн үг биш, учир assertion нь зөвхөн одоогийн output-г regression маягаар барьдаг. Pynguin-н хамгийн сайн хүч нь олон төрлийн code path-г амархан туршиж, byte/float/special object-оос алдааны замыг хайх явдал юм. Hypothesis спецификацийн 5 талбарыг өргөн random/explicit boundary strategy-гаар хамруулж нуугдсан алдааг тогтоож чадсан. Hypothesis-н хамгийн том давуу тал нь shrinking, explicit domain contracts, мөн metamodel-ийн гүн шинж чанар юм. Coverage өндөр байх алдаагүйг батлахгүй, учир random шугам property буруу хандалтгүй байж магадгүй. AI туслахууд spec-ийг ойлгоод readable pytest tests, boundary tables ба xfail regression үүсгэсэн учраас hidden bug-ийг зөв олсон. AI-ийн сул тал нь хүлээгдсэн oracle-зөрчил эсвэл хэт хязгаарлагдсан test-үүд хэрэглэгчийн prompt-д хамаарна. Үйлдвэрийн төсөлд Pynguin-ийг regression surface-ийг эхлээд харьцуулахад, Hypothesis-ийг бодит domain/property invariant тестэд, AI-ийг test inventory/coverage gap-г хурдан өргөжүүлэхэд ашиглах нь зүйтэй. Сүүлийн үүднээс, нийтлэг алдаа байвал two-plus independent AI/Hypothesis баталгаажуулалт нь хамгийн найдвартай. Үүсгэгдсэн test бүрийг spec-той тохируулах, coverage-аас гадна mutation testing хийж held-out defects шалгахад энэ lab-ийн гол утга оршино.
+Pynguin орчин үеийн зан төлөвийг автоматаар илрүүлж 97.4% line болон 96.7% branch хамралалтай болсон. Гэхдээ өндөр хамралал өөрөө алдаа олдог гэсэн үг биш, учир assertion нь одоогийн output-г regression маягаар барьдаг. Pynguin-н сайн тал нь олон төрлийн code path, exception зам, random объект залгахад хурдан хамрах явдал юм. Hypothesis таван field бүхий broad domain strategy, shrinking, explicit example ашиглан lab=41 нуугдсан алдааг олсон. Hypothesis-н сул тал нь шинж чанаруудын quality болон domain-аас хамаарч bug олдоц янз бүр боловч error contract хүчтэй байвал тохиромжтой. AI туслахууд spec-ийг readable boundary test болон xfail regression болгон задалж, хоёр AI хамтад нь bug-ийг тогтоож, coverage-г 100% хүртэл нэмэгдүүлсэн. AI-ийн сул тал нь prompt-д суурилсан oracle зөрүү, хэт хязгаарлагдсан test-г үүсгэх эрсдэл юм. Үйлдвэрийн төсөлд Pynguin-ийг fuzz/regression surface-д, Hypothesis-ийг property/domain contract-д, AI-ийг coverage gap дуусгах тестэд ашиглах нь зүйтэй. Эцэст нь coverage болон mutation score хамтаар held-out defects-г хэмжих нь зөв дүгнэлт өгнө.
