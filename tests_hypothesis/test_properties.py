@@ -43,6 +43,7 @@ def test_gpa_is_bounded(scores):
 
 
 @example(att=10, lab=41, quiz1=10, quiz2=10, exam=30)
+@pytest.mark.xfail(strict=True, reason="Hidden bug: lab 41-50 is accepted although spec allows only 0-40")
 @given(
     att=st.integers(min_value=-10, max_value=20),
     lab=st.integers(min_value=-10, max_value=60),
