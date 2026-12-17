@@ -1,11 +1,13 @@
 # AI 2 prompt record
 
+- AI: Google Gemini web app
+- Mode/model shown in UI: Auto
+- Underlying model/version: Not exposed by the UI
 - Date: 2026-12-17
-- Agent: Copilot general-purpose coding agent
-- Runtime model/version: Not exposed to this run; not guessed.
+- Output: `tests_ai2/test_calc.py`
 
-Exact prompt received:
+Prompt sent:
 
 ```text
-Perform a bounded implementation task in this repository: independently author the second AI-generated pytest suite for the documented `calc.py` API, using the current fixed implementation. Replace `tests_ai2/test_calc.py` with a focused suite that covers total_score valid output bounds, exactly-one-invalid-field error contracts for att/lab/quiz1/quiz2/exam (all other fields valid), and at least one monotonic/metamorphic property. Include useful coverage for the other documented APIs only if it stays focused. Do not use @example or xfail; tests should pass against current code. Update `prompts/ai2.md` to record the exact prompt you received, date 2026-12-17, and accurately identify this as a Copilot general-purpose coding agent run (not ChatGPT); if runtime model/version is not exposed, explicitly say so rather than guessing. Run the tests for tests_ai2/test_calc.py and report the exact count and model metadata actually available. Do not touch README or any results files. Stop after these files and test report; do not commit or push.
+Now author an independent pytest test module for this grading API. The specification is: total_score(att, lab, quiz1, quiz2, exam) requires attendance 0-10, lab 0-40, each quiz 0-10, exam 0-30; any single out-of-range field must raise ValueError; valid output is the sum and lies in 0-100. Please output a complete focused Python test module using pytest. Include tests for valid boundary values, parameterized per-field low/high rejection where exactly one field is invalid and all others are valid, and a monotonic/metamorphic property (increase a valid component by a positive amount within its cap and the result increases by that amount). Do not use @example or xfail. Do not change implementation. Return only the full test code in one fenced code block. This code will be independently run against the implementation.
 ```

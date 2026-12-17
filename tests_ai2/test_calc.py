@@ -1,61 +1,114 @@
 import pytest
 
-import calc
+from calc import total_score
+
+
+BOUNDS = {
+    "att": (0, 10),
+    "lab": (0, 40),
+    "quiz1": (0, 10),
+    "quiz2": (0, 10),
+    "exam": (0, 30),
+}
+
+NOMINAL_VALID = {
+    "att": 5,
+    "lab": 20,
+    "quiz1": 5,
+    "quiz2": 5,
+    "exam": 15,
+}
+
+
+def _make_kwargs(overrides=None):
+    data = dict(NOMINAL_VALID)
+    if overrides:
+        data.update(overrides)
+    return data
+
+
+def test_valid_zero_and_max_boundaries():
+    assert total_score(0, 0, 0, 0, 0) == 0
+    assert total_score(10, 40, 10, 10, 30) == 100
 
 
 @pytest.mark.parametrize(
-    "scores",
+    "field, low, high",
     [
-        (0, 0, 0, 0, 0),
-        (10, 40, 10, 10, 30),
-        (5, 20, 5, 5, 15),
-        (0, 40, 10, 0, 30),
-        (10, 0, 0, 10, 0),
+        ("att", 0, 10),
+        ("lab", 0, 40),
+        ("quiz1", 0, 10),
+        ("quiz2", 0, 10),
+        ("exam", 0, 30),
     ],
 )
-def test_total_score_valid_output_is_within_documented_bounds(scores):
-    result = calc.total_score(*scores)
+def test_per_field_valid_boundaries_and_sum(field, low, high):
+    low_kwargs = _make_kwargs({field: low})
+    low_result = total_score(**low_kwargs)
+    assert low_result == sum(low_kwargs.values())
+    assert 0 <= low_result <= 100
 
-    assert 0 <= result <= 100
-    assert result == sum(scores)
+    high_kwargs = _make_kwargs({field: high})
+    high_result = total_score(**high_kwargs)
+    assert high_result == sum(high_kwargs.values())
+    assert 0 <= high_result <= 100
 
 
 @pytest.mark.parametrize(
-    "field, invalid_score",
+    "field, bad_value",
     [
         ("att", -1),
+        ("att", -0.01),
+        ("att", 10.01),
         ("att", 11),
         ("lab", -1),
+        ("lab", -0.01),
+        ("lab", 40.01),
         ("lab", 41),
         ("quiz1", -1),
+        ("quiz1", -0.01),
+        ("quiz1", 10.01),
         ("quiz1", 11),
         ("quiz2", -1),
+        ("quiz2", -0.01),
+        ("quiz2", 10.01),
         ("quiz2", 11),
         ("exam", -1),
+        ("exam", -0.01),
+        ("exam", 30.01),
         ("exam", 31),
     ],
 )
-def test_total_score_rejects_one_invalid_field(field, invalid_score):
-    scores = {"att": 5, "lab": 20, "quiz1": 5, "quiz2": 5, "exam": 15}
-    scores[field] = invalid_score
-
+def test_single_invalid_field_raises_value_error(field, bad_value):
+    kwargs = _make_kwargs({field: bad_value})
     with pytest.raises(ValueError):
-        calc.total_score(**scores)
+        total_score(**kwargs)
 
 
 @pytest.mark.parametrize(
-    "field, increment",
+    "field, base_val, delta",
     [
-        ("att", 1),
-        ("lab", 7),
-        ("quiz1", 2),
-        ("quiz2", 3),
-        ("exam", 10),
+        ("att", 0, 2),
+        ("att", 3.5, 4.5),
+        ("lab", 0, 10),
+        ("lab", 12.5, 15.5),
+        ("quiz1", 0, 3),
+        ("quiz1", 2.0, 5.5),
+        ("quiz2", 1, 4),
+        ("quiz2", 4.5, 3.5),
+        ("exam", 0, 10),
+        ("exam", 8.5, 12.0),
     ],
 )
-def test_total_score_increases_by_the_increment_to_any_component(field, increment):
-    scores = {"att": 5, "lab": 20, "quiz1": 5, "quiz2": 5, "exam": 15}
-    increased_scores = scores.copy()
-    increased_scores[field] += increment
+def test_monotonic_additive_increase_within_cap(field, base_val, delta):
+    low, high = BOUNDS[field]
+    assert low <= base_val < base_val + delta <= high
 
-    assert calc.total_score(**increased_scores) == calc.total_score(**scores) + increment
+    base_kwargs = _make_kwargs({field: base_val})
+    increased_kwargs = _make_kwargs({field: base_val + delta})
+
+    base_score = total_score(**base_kwargs)
+    increased_score = total_score(**increased_kwargs)
+
+    assert increased_score - base_score == pytest.approx(delta)
+    assert 0 <= base_score <= increased_score <= 100

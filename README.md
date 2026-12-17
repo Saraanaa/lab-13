@@ -46,7 +46,7 @@ Pynguin хайлтын generator 25 test экспортолсон. Бүгд ам
 | AI | Model/хувилбар | Prompt | Давталтын өмнө (Line/Branch) | Давталтын дараа (Line/Branch) | Нуугдсан алдаа |
 |---|---|---|---:|---:|---|
 | AI 1: GitHub Copilot | GitHub Copilot coding assistant, 2026-12-10 | prompts/ai1.md | 89.7% / 86.7% | 97.4% / 96.7% | Тийм, `test_total_score_lab_upper_boundary` |
-| AI 2: Copilot general-purpose coding agent | Copilot агент; model/version runtime-аас ил гараагүй, 2026-12-17 | prompts/ai2.md | 35.9% / 26.7% | 35.9% / 26.7% | Тийм, `test_total_score_rejects_one_invalid_field[lab-41]` |
+| AI 2: Google Gemini | Gemini web app, Auto mode (underlying model/version UI-д ил гараагүй), 2026-12-17 | prompts/ai2.md | 35.9% / 26.7% | 35.9% / 26.7% | Тийм, `test_single_invalid_field_raises_value_error[lab-40.01]` |
 
 Засварын бүртгэл:
 
@@ -54,9 +54,9 @@ Pynguin хайлтын generator 25 test экспортолсон. Бүгд ам
 |---|---|---|---|
 | `test_total_score_rejects_invalid_lab` (`tests_hypothesis/test_properties.py`) | 77 | `calc.py:64` (`lab > 50`) | Hypothesis `lab=41` болгон хумисан; шалгалтыг `lab > 40` болгож зассан |
 | `test_total_score_lab_upper_boundary` (`tests_ai1/test_calc.py`) | 46 | `calc.py:64` (`lab > 50`) | Анхны улаан үр дүн `results/pytest-ai1-original-red.txt`; код зассаны дараа тест ногоон |
-| `test_total_score_rejects_one_invalid_field[lab-41]` (`tests_ai2/test_calc.py`) | 42 | `calc.py:64` (`lab > 50`) | Анхны улаан үр дүн `results/pytest-ai2-original-red.txt`; зассаны дараа тест ногоон |
+| `test_single_invalid_field_raises_value_error[lab-40.01]` (`tests_ai2/test_calc.py`) | 84 | `calc.py:64` (`lab > 50`) | Gemini-ээс үүссэн тест; анхны улаан үр дүн `results/pytest-ai2-original-red.txt`; зассаны дараа ногоон |
 
-AI 1-ийн анхны улаан run `--runxfail`-аар `26 passed, 1 failed`; зассаны дараа `27 passed`. Copilot-ийн ерөнхий зориулалтын агентын AI 2 suite-ийн анхны улаан run `19 passed, 1 failed`; зассаны дараа `20 passed`. AI 2-ын model/version нь runtime-аас ил гараагүй тул таамаглаж бичээгүй.
+AI 1-ийн анхны улаан run `--runxfail`-аар `26 passed, 1 failed`; зассаны дараа `27 passed`. Gemini-ийн AI 2 suite-ийн анхны улаан run `34 passed, 2 failed`; зассаны дараа `36 passed`. Gemini UI дээр Auto mode л харагдсан тул underlying model/version-ийг таамаглаж бичээгүй.
 
 ## Нэгдсэн харьцуулалт
 
@@ -65,8 +65,8 @@ AI 1-ийн анхны улаан run `--runxfail`-аар `26 passed, 1 failed`;
 | Pynguin | 97.4% | 96.7% | Үгүй |
 | Hypothesis (шинэ property suite) | 76.9% | 70.0% | Тийм |
 | AI 1 (GitHub Copilot suite) | 97.4% | 96.7% | Тийм |
-| AI 2 (Copilot general-purpose coding agent) | 35.9% | 26.7% | Тийм |
+| AI 2 (Google Gemini, Auto mode) | 35.9% | 26.7% | Тийм |
 
 ## Дүгнэлт
 
-Pynguin орчин үеийн зан төлөвийг автоматаар илрүүлж 97.4% line болон 96.7% branch хамралалтай болсон. Гэхдээ өндөр хамралал өөрөө алдаа олдог гэсэн үг биш, учир assertion нь одоогийн output-г regression маягаар барьдаг. Pynguin-н сайн тал нь олон төрлийн code path, exception зам, random объект залгахад хурдан хамрах явдал юм. Hypothesis-ийн шинэ property suite нь алдааны гэрээ, муж, гаралтын олонлог, монотон шинжийг шалгаж, explicit example-гүй shrinking-ээр `lab=41` алдааг илрүүлсэн. AI 1-ийн тестүүд засварын дараа 27 тест pass болж coverage 97.4% line, 96.7% branch болсон. AI 2-ыг Copilot-ийн тусдаа general-purpose агент бодитоор үүсгэсэн; prompt болон огноог `prompts/ai2.md`-д хадгалсан. Гэхдээ энэ runtime model/version-ийг харуулаагүй тул таамаглаагүй бөгөөд ChatGPT гэж тайлагнаагүй. Үйлдвэрийн төсөлд Pynguin-ийг fuzz/regression surface-д, Hypothesis-ийг property/domain contract-д, AI-ийг coverage gap дуусгах тестэд ашиглах нь зүйтэй. Эцэст нь coverage болон mutation score хамтаар held-out defects-г хэмжих нь зөв дүгнэлт өгнө.
+Pynguin орчин үеийн зан төлөвийг автоматаар илрүүлж 97.4% line болон 96.7% branch хамралалтай болсон. Гэхдээ өндөр хамралал өөрөө алдаа олдог гэсэн үг биш, учир assertion нь одоогийн output-г regression маягаар барьдаг. Pynguin-н сайн тал нь олон төрлийн code path, exception зам, random объект залгахад хурдан хамрах явдал юм. Hypothesis-ийн шинэ property suite нь алдааны гэрээ, муж, гаралтын олонлог, монотон шинжийг шалгаж, explicit example-гүй shrinking-ээр `lab=41` алдааг илрүүлсэн. AI 1-ийн тестүүд засварын дараа 27 тест pass болж coverage 97.4% line, 96.7% branch болсон. AI 2-ын тестийг Google Gemini web app-аар үүсгэж, яг prompt, Auto mode, огноог `prompts/ai2.md`-д хадгалсан. Gemini UI underlying model/version-ийг ил гаргаагүй тул таамаглаагүй. Ингэснээр хоёр өөр үйлчилгээ ашигласан боловч AI 2-ын яг model version-ийг тайлагнах боломжгүй. Үйлдвэрийн төсөлд Pynguin-ийг fuzz/regression surface-д, Hypothesis-ийг property/domain contract-д, AI-ийг coverage gap дуусгах тестэд ашиглах нь зүйтэй. Эцэст нь coverage болон mutation score хамтаар held-out defects-г хэмжих нь зөв дүгнэлт өгнө.
