@@ -1,0 +1,49 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0 -- D:\chanariin batalgaa\lab13\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: D:\chanariin batalgaa\lab13
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 29 items
+
+tests_ai3/test_calc.py::test_all_minimums_give_zero PASSED               [  3%]
+tests_ai3/test_calc.py::test_all_maximums_give_one_hundred PASSED        [  6%]
+tests_ai3/test_calc.py::test_typical_values_return_their_sum PASSED      [ 10%]
+tests_ai3/test_calc.py::test_keyword_arguments_return_sum PASSED         [ 13%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-min-att] PASSED [ 17%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-min-lab] PASSED [ 20%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-min-quiz1] PASSED [ 24%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-min-quiz2] PASSED [ 27%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-min-exam] PASSED [ 31%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-max-att] PASSED [ 34%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-max-lab] PASSED [ 37%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-max-quiz1] PASSED [ 41%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-max-quiz2] PASSED [ 44%]
+tests_ai3/test_calc.py::test_each_field_accepts_its_exact_bounds[at-max-exam] PASSED [ 48%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[att-below-min] PASSED [ 51%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[att-above-max] PASSED [ 55%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[lab-below-min] PASSED [ 58%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[lab-above-max] PASSED [ 62%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[quiz1-below-min] PASSED [ 65%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[quiz1-above-max] PASSED [ 68%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[quiz2-below-min] PASSED [ 72%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[quiz2-above-max] PASSED [ 75%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[exam-below-min] PASSED [ 79%]
+tests_ai3/test_calc.py::test_single_out_of_range_field_raises_value_error[exam-above-max] PASSED [ 82%]
+tests_ai3/test_calc.py::test_increasing_a_component_raises_total_by_exactly_that_amount[att] PASSED [ 86%]
+tests_ai3/test_calc.py::test_increasing_a_component_raises_total_by_exactly_that_amount[lab] PASSED [ 89%]
+tests_ai3/test_calc.py::test_increasing_a_component_raises_total_by_exactly_that_amount[quiz1] PASSED [ 93%]
+tests_ai3/test_calc.py::test_increasing_a_component_raises_total_by_exactly_that_amount[quiz2] PASSED [ 96%]
+tests_ai3/test_calc.py::test_increasing_a_component_raises_total_by_exactly_that_amount[exam] PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.2-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39     25     30      0    32%   23-33, 40-42, 46-56
+-----------------------------------------------------
+TOTAL        39     25     30      0    32%
+Coverage JSON written to file results\cov-ai3-after.json
+============================= 29 passed in 0.65s ==============================
