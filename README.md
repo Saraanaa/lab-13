@@ -54,9 +54,9 @@ Pynguin хайлтын generator 25 test экспортолсон. Бүгд ам
 |---|---|---|---|
 | `test_total_score_rejects_invalid_lab` (`tests_hypothesis/test_properties.py`) | 77 | `calc.py:64` (`lab > 50`) | Hypothesis `lab=41` болгон хумисан; шалгалтыг `lab > 40` болгож зассан |
 | `test_total_score_lab_upper_boundary` (`tests_ai1/test_calc.py`) | 46 | `calc.py:64` (`lab > 50`) | Анхны улаан үр дүн `results/pytest-ai1-original-red.txt`; код зассаны дараа тест ногоон |
-| `test_single_invalid_field_raises_value_error[lab-40.01]` (`tests_ai2/test_calc.py`) | 84 | `calc.py:64` (`lab > 50`) | Gemini-ээс үүссэн тест; анхны улаан үр дүн `results/pytest-ai2-original-red.txt`; зассаны дараа ногоон |
+| `test_single_invalid_field_raises_value_error[lab-40.01]` (`tests_ai2/test_calc.py`) | 84 | `calc.py:64` (`lab > 50`) | Gemini-ээс үүссэн тест; анхны улаан үр дүн `results/pytest-ai2-before.txt`; зассаны дараа ногоон |
 
-AI 1-ийн анхны улаан run `--runxfail`-аар `26 passed, 1 failed`; зассаны дараа `27 passed`. Gemini-ийн AI 2 suite-ийн анхны улаан run `34 passed, 2 failed`; зассаны дараа `36 passed`. Gemini UI дээр Auto mode л харагдсан тул underlying model/version-ийг таамаглаж бичээгүй.
+AI 1-ийн анхны улаан run `--runxfail`-аар `26 passed, 1 failed`; зассаны дараа `27 passed`. Gemini-ийн AI 2 suite-ийн анхны улаан run `results/pytest-ai2-before.txt`-д `34 passed, 2 failed`; зассаны дараа `36 passed`. Бүх suite-ийн эцсийн run `100 passed`. Gemini UI дээр Auto mode л харагдсан тул underlying model/version-ийг таамаглаж бичээгүй.
 
 ## Нэгдсэн харьцуулалт
 

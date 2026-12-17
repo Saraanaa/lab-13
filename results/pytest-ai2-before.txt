@@ -1,19 +1,132 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0
+platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0 -- D:\chanariin batalgaa\lab13\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
 rootdir: D:\chanariin batalgaa\lab13
 configfile: pyproject.toml
 plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
-collected 13 items
+collecting ... collected 36 items
 
-tests_ai2\test_calc.py ............x                                     [100%]
+tests_ai2/test_calc.py::test_valid_zero_and_max_boundaries PASSED        [  2%]
+tests_ai2/test_calc.py::test_per_field_valid_boundaries_and_sum[att-0-10] PASSED [  5%]
+tests_ai2/test_calc.py::test_per_field_valid_boundaries_and_sum[lab-0-40] PASSED [  8%]
+tests_ai2/test_calc.py::test_per_field_valid_boundaries_and_sum[quiz1-0-10] PASSED [ 11%]
+tests_ai2/test_calc.py::test_per_field_valid_boundaries_and_sum[quiz2-0-10] PASSED [ 13%]
+tests_ai2/test_calc.py::test_per_field_valid_boundaries_and_sum[exam-0-30] PASSED [ 16%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[att--1] PASSED [ 19%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[att--0.01] PASSED [ 22%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[att-10.01] PASSED [ 25%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[att-11] PASSED [ 27%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[lab--1] PASSED [ 30%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[lab--0.01] PASSED [ 33%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[lab-40.01] FAILED [ 36%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[lab-41] FAILED [ 38%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz1--1] PASSED [ 41%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz1--0.01] PASSED [ 44%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz1-10.01] PASSED [ 47%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz1-11] PASSED [ 50%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz2--1] PASSED [ 52%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz2--0.01] PASSED [ 55%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz2-10.01] PASSED [ 58%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[quiz2-11] PASSED [ 61%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[exam--1] PASSED [ 63%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[exam--0.01] PASSED [ 66%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[exam-30.01] PASSED [ 69%]
+tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[exam-31] PASSED [ 72%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[att-0-2] PASSED [ 75%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[att-3.5-4.5] PASSED [ 77%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[lab-0-10] PASSED [ 80%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[lab-12.5-15.5] PASSED [ 83%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[quiz1-0-3] PASSED [ 86%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[quiz1-2.0-5.5] PASSED [ 88%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[quiz2-1-4] PASSED [ 91%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[quiz2-4.5-3.5] PASSED [ 94%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[exam-0-10] PASSED [ 97%]
+tests_ai2/test_calc.py::test_monotonic_additive_increase_within_cap[exam-8.5-12.0] PASSED [100%]
 
+================================== FAILURES ===================================
+___________ test_single_invalid_field_raises_value_error[lab-40.01] ___________
+
+field = 'lab', bad_value = 40.01
+
+    @pytest.mark.parametrize(
+        "field, bad_value",
+        [
+            ("att", -1),
+            ("att", -0.01),
+            ("att", 10.01),
+            ("att", 11),
+            ("lab", -1),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("quiz1", -1),
+            ("quiz1", -0.01),
+            ("quiz1", 10.01),
+            ("quiz1", 11),
+            ("quiz2", -1),
+            ("quiz2", -0.01),
+            ("quiz2", 10.01),
+            ("quiz2", 11),
+            ("exam", -1),
+            ("exam", -0.01),
+            ("exam", 30.01),
+            ("exam", 31),
+        ],
+    )
+    def test_single_invalid_field_raises_value_error(field, bad_value):
+        kwargs = _make_kwargs({field: bad_value})
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:84: Failed
+____________ test_single_invalid_field_raises_value_error[lab-41] _____________
+
+field = 'lab', bad_value = 41
+
+    @pytest.mark.parametrize(
+        "field, bad_value",
+        [
+            ("att", -1),
+            ("att", -0.01),
+            ("att", 10.01),
+            ("att", 11),
+            ("lab", -1),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("quiz1", -1),
+            ("quiz1", -0.01),
+            ("quiz1", 10.01),
+            ("quiz1", 11),
+            ("quiz2", -1),
+            ("quiz2", -0.01),
+            ("quiz2", 10.01),
+            ("quiz2", 11),
+            ("exam", -1),
+            ("exam", -0.01),
+            ("exam", 30.01),
+            ("exam", 31),
+        ],
+    )
+    def test_single_invalid_field_raises_value_error(field, bad_value):
+        kwargs = _make_kwargs({field: bad_value})
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:84: Failed
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.2-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39     21     30      1    42%   23-33, 40-42, 50-56
+calc.py      39     25     30      0    32%   23-33, 40-42, 46-56
 -----------------------------------------------------
-TOTAL        39     21     30      1    42%
-Coverage JSON written to file results/cov-ai2-before.json
-======================== 12 passed, 1 xfailed in 0.33s ========================
+TOTAL        39     25     30      0    32%
+Coverage JSON written to file results\cov-ai2-before.json
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[lab-40.01] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests_ai2/test_calc.py::test_single_invalid_field_raises_value_error[lab-41] - Failed: DID NOT RAISE <class 'ValueError'>
+======================== 2 failed, 34 passed in 0.66s =========================
