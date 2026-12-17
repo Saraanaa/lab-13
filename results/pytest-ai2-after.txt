@@ -1,19 +1,40 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0
+platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0 -- D:\chanariin batalgaa\lab13\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
 rootdir: D:\chanariin batalgaa\lab13
 configfile: pyproject.toml
 plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
-collected 30 items
+collecting ... collected 20 items
 
-tests_ai2\test_calc.py ..............................                    [100%]
+tests_ai2/test_calc.py::test_total_score_valid_output_is_within_documented_bounds[scores0] PASSED [  5%]
+tests_ai2/test_calc.py::test_total_score_valid_output_is_within_documented_bounds[scores1] PASSED [ 10%]
+tests_ai2/test_calc.py::test_total_score_valid_output_is_within_documented_bounds[scores2] PASSED [ 15%]
+tests_ai2/test_calc.py::test_total_score_valid_output_is_within_documented_bounds[scores3] PASSED [ 20%]
+tests_ai2/test_calc.py::test_total_score_valid_output_is_within_documented_bounds[scores4] PASSED [ 25%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[att--1] PASSED [ 30%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[att-11] PASSED [ 35%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[lab--1] PASSED [ 40%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[lab-41] PASSED [ 45%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[quiz1--1] PASSED [ 50%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[quiz1-11] PASSED [ 55%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[quiz2--1] PASSED [ 60%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[quiz2-11] PASSED [ 65%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[exam--1] PASSED [ 70%]
+tests_ai2/test_calc.py::test_total_score_rejects_one_invalid_field[exam-31] PASSED [ 75%]
+tests_ai2/test_calc.py::test_total_score_increases_by_the_increment_to_any_component[att-1] PASSED [ 80%]
+tests_ai2/test_calc.py::test_total_score_increases_by_the_increment_to_any_component[lab-7] PASSED [ 85%]
+tests_ai2/test_calc.py::test_total_score_increases_by_the_increment_to_any_component[quiz1-2] PASSED [ 90%]
+tests_ai2/test_calc.py::test_total_score_increases_by_the_increment_to_any_component[quiz2-3] PASSED [ 95%]
+tests_ai2/test_calc.py::test_total_score_increases_by_the_increment_to_any_component[exam-10] PASSED [100%]
 
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.2-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39      0     30      0   100%
+calc.py      39     25     30      0    32%   23-33, 40-42, 46-56
 -----------------------------------------------------
-TOTAL        39      0     30      0   100%
+TOTAL        39     25     30      0    32%
 Coverage JSON written to file results\cov-ai2-after.json
-============================= 30 passed in 0.46s ==============================
+============================= 20 passed in 0.45s ==============================
