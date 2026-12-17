@@ -1,4 +1,4 @@
-from hypothesis import example, given, strategies as st
+from hypothesis import given, strategies as st
 
 import pytest
 import calc
@@ -42,27 +42,86 @@ def test_gpa_is_bounded(scores):
     assert 0 <= calc.gpa(scores) <= 4
 
 
-@example(att=10, lab=41, quiz1=10, quiz2=10, exam=30)
-@pytest.mark.xfail(strict=True, reason="Hidden bug: lab 41-50 is accepted although spec allows only 0-40")
 @given(
-    att=st.integers(min_value=-10, max_value=20),
-    lab=st.integers(min_value=-10, max_value=60),
-    quiz1=st.integers(min_value=-10, max_value=20),
-    quiz2=st.integers(min_value=-10, max_value=20),
-    exam=st.integers(min_value=-10, max_value=40),
+    att=st.integers(min_value=0, max_value=10),
+    lab=st.integers(min_value=0, max_value=40),
+    quiz1=st.integers(min_value=0, max_value=10),
+    quiz2=st.integers(min_value=0, max_value=10),
+    exam=st.integers(min_value=0, max_value=30),
 )
-def test_total_score_error_contract_and_output_bound(att, lab, quiz1, quiz2, exam):
-    valid = (
-        0 <= att <= 10
-        and 0 <= lab <= 40
-        and 0 <= quiz1 <= 10
-        and 0 <= quiz2 <= 10
-        and 0 <= exam <= 30
-    )
+def test_total_score_valid_output_range(att, lab, quiz1, quiz2, exam):
+    result = calc.total_score(att, lab, quiz1, quiz2, exam)
+    assert 0 <= result <= 100
 
-    if not valid:
-        with pytest.raises(ValueError):
-            calc.total_score(att, lab, quiz1, quiz2, exam)
-    else:
-        result = calc.total_score(att, lab, quiz1, quiz2, exam)
-        assert 0 <= result <= 100
+
+@given(
+    att=st.one_of(st.integers(-10, -1), st.integers(11, 20)),
+    lab=st.integers(0, 40),
+    quiz1=st.integers(0, 10),
+    quiz2=st.integers(0, 10),
+    exam=st.integers(0, 30),
+)
+def test_total_score_rejects_invalid_attendance(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+@given(
+    att=st.integers(0, 10),
+    lab=st.one_of(st.integers(-10, -1), st.integers(41, 60)),
+    quiz1=st.integers(0, 10),
+    quiz2=st.integers(0, 10),
+    exam=st.integers(0, 30),
+)
+def test_total_score_rejects_invalid_lab(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+@given(
+    att=st.integers(0, 10),
+    lab=st.integers(0, 40),
+    quiz1=st.one_of(st.integers(-10, -1), st.integers(11, 20)),
+    quiz2=st.integers(0, 10),
+    exam=st.integers(0, 30),
+)
+def test_total_score_rejects_invalid_quiz1(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+@given(
+    att=st.integers(0, 10),
+    lab=st.integers(0, 40),
+    quiz1=st.integers(0, 10),
+    quiz2=st.one_of(st.integers(-10, -1), st.integers(11, 20)),
+    exam=st.integers(0, 30),
+)
+def test_total_score_rejects_invalid_quiz2(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+@given(
+    att=st.integers(0, 10),
+    lab=st.integers(0, 40),
+    quiz1=st.integers(0, 10),
+    quiz2=st.integers(0, 10),
+    exam=st.one_of(st.integers(-10, -1), st.integers(31, 40)),
+)
+def test_total_score_rejects_invalid_exam(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+@given(
+    att=st.integers(0, 9),
+    lab=st.integers(0, 40),
+    quiz1=st.integers(0, 10),
+    quiz2=st.integers(0, 10),
+    exam=st.integers(0, 30),
+)
+def test_total_score_is_monotonic_in_attendance(att, lab, quiz1, quiz2, exam):
+    current = calc.total_score(att, lab, quiz1, quiz2, exam)
+    increased = calc.total_score(att + 1, lab, quiz1, quiz2, exam)
+    assert increased == current + 1

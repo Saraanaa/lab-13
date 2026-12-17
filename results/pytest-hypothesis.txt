@@ -3,17 +3,17 @@ platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0
 rootdir: D:\chanariin batalgaa\lab13
 configfile: pyproject.toml
 plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
-collected 6 items
+collected 12 items
 
-tests_hypothesis\test_properties.py .....x                               [100%]
+tests_hypothesis\test_properties.py ............                         [100%]
 
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.2-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39     13     30      7    62%   41, 47, 50-56, 61, 63, 65, 67
+calc.py      39      9     30      3    74%   41, 47, 50-56
 -----------------------------------------------------
-TOTAL        39     13     30      7    62%
-Coverage JSON written to file results/cov-hypothesis.json
-======================== 5 passed, 1 xfailed in 0.77s =========================
+TOTAL        39      9     30      3    74%
+Coverage JSON written to file results\cov-hypothesis.json
+============================= 12 passed in 1.29s ==============================

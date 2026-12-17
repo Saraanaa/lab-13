@@ -59,7 +59,7 @@ def scholarship(gpa_val, credits, has_violation):
 def total_score(att, lab, quiz1, quiz2, exam):
     if att < 0 or att > 10:
         raise ValueError("Ирц 0-10 хооронд")
-    if lab < 0 or lab > 50:
+    if lab < 0 or lab > 40:
         raise ValueError("Лаб 0-40 хооронд")
     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
         raise ValueError("Сорил 0-10 хооронд")

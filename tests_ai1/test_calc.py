@@ -41,7 +41,6 @@ def test_total_score_rejects_remaining_fields(args):
         calc.total_score(*args)
 
 
-@pytest.mark.xfail(strict=True, reason="AI found hidden bug: lab must be 0-40 but calc accepts 41")
 def test_total_score_lab_upper_boundary():
     with pytest.raises(ValueError):
         calc.total_score(10, 41, 10, 10, 30)

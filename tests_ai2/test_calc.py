@@ -45,7 +45,6 @@ def test_scholarship_branches(gpa_val, credits, expected):
     assert calc.scholarship(gpa_val, credits, False) == expected
 
 
-@pytest.mark.xfail(strict=True, reason="AI found hidden bug: 41 lab points are accepted instead of raising")
 def test_hidden_lab_bug():
     with pytest.raises(ValueError):
         calc.total_score(10, 41, 10, 10, 30)

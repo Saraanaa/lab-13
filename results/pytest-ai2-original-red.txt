@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0
+rootdir: D:\chanariin batalgaa\lab13
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 30 items
+
+tests_ai2\test_calc.py .............................F                    [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_hidden_lab_bug _____________________________
+
+    @pytest.mark.xfail(strict=True, reason="AI found hidden bug: 41 lab points are accepted instead of raising")
+    def test_hidden_lab_bug():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:50: Failed
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc.py::test_hidden_lab_bug - Failed: DID NOT RAISE <c...
+======================== 1 failed, 29 passed in 0.46s =========================

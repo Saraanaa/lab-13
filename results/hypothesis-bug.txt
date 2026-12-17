@@ -1,63 +1,47 @@
-============================= test session starts =============================
-platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0
-rootdir: D:\chanariin batalgaa\lab13
-configfile: pyproject.toml
-plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
-collected 6 items
-
-tests_hypothesis\test_properties.py .....F                               [100%]
-
+.......F....                                                             [100%]
 ================================== FAILURES ===================================
-______________ test_total_score_error_contract_and_output_bound _______________
+____________________ test_total_score_rejects_invalid_lab _____________________
 
-    @example(att=10, lab=41, quiz1=10, quiz2=10, exam=30)
->   @given(
-            
-        att=st.integers(min_value=-10, max_value=20),
-        lab=st.integers(min_value=-10, max_value=60),
-        quiz1=st.integers(min_value=-10, max_value=20),
-        quiz2=st.integers(min_value=-10, max_value=20),
-        exam=st.integers(min_value=-10, max_value=40),
-    )
-
-tests_hypothesis\test_properties.py:46: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-venv\Lib\site-packages\hypothesis\core.py:1752: in _raise_to_user
-    raise the_error_hypothesis_found
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-att = 10, lab = 41, quiz1 = 10, quiz2 = 10, exam = 30
-
-    @example(att=10, lab=41, quiz1=10, quiz2=10, exam=30)
     @given(
-        att=st.integers(min_value=-10, max_value=20),
-        lab=st.integers(min_value=-10, max_value=60),
-        quiz1=st.integers(min_value=-10, max_value=20),
-        quiz2=st.integers(min_value=-10, max_value=20),
-        exam=st.integers(min_value=-10, max_value=40),
+>       att=st.integers(0, 10),
+                   ^^^
+        lab=st.one_of(st.integers(-10, -1), st.integers(41, 60)),
+        quiz1=st.integers(0, 10),
+        quiz2=st.integers(0, 10),
+        exam=st.integers(0, 30),
     )
-    def test_total_score_error_contract_and_output_bound(att, lab, quiz1, quiz2, exam):
-        valid = (
-            0 <= att <= 10
-            and 0 <= lab <= 40
-            and 0 <= quiz1 <= 10
-            and 0 <= quiz2 <= 10
-            and 0 <= exam <= 30
-        )
-    
-        if not valid:
->           with pytest.raises(ValueError):
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^
-E           Failed: DID NOT RAISE <class 'ValueError'>
-E           Failing explicit example: test_total_score_error_contract_and_output_bound(
-E               att=10,
-E               lab=41,
-E               quiz1=10,
-E               quiz2=10,
-E               exam=30,
-E           )
 
-tests_hypothesis\test_properties.py:63: Failed
+tests_hypothesis\test_properties.py:70:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @given(
+        att=st.integers(0, 10),
+        lab=st.one_of(st.integers(-10, -1), st.integers(41, 60)),
+        quiz1=st.integers(0, 10),
+        quiz2=st.integers(0, 10),
+        exam=st.integers(0, 30),
+    )
+    def test_total_score_rejects_invalid_lab(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_invalid_lab(
+E           # The test always failed when commented parts were varied together.
+E           att=0,  # or any other generated value
+E           lab=41,
+E           quiz1=0,  # or any other generated value
+E           quiz2=0,  # or any other generated value
+E           exam=0,  # or any other generated value
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               D:\chanariin batalgaa\lab13\calc.py:64
+
+tests_hypothesis\test_properties.py:77: Failed
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-17--e7cf36bc.patch` to add failing test cases to your code.
 =========================== short test summary info ===========================
-FAILED tests_hypothesis/test_properties.py::test_total_score_error_contract_and_output_bound
-========================= 1 failed, 5 passed in 0.63s =========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_invalid_lab
+1 failed, 11 passed in 3.41s
